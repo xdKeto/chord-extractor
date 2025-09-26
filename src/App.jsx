@@ -344,7 +344,7 @@ function App() {
             <source src={audioSrc} type="audio/mpeg" />
             Your browser does not support the audio element.
           </audio>
-          <div id="transpose-bar">
+          {/* <div id="transpose-bar">
             <button onClick={() => transposeChords(1)}>Up (+)</button>
             <button onClick={() => transposeChords(-1)}>Down (-)</button>
             <span style={{ fontSize: "large", gap: "7px", color: "var(--c1)" }}>
@@ -357,16 +357,16 @@ function App() {
             <label htmlFor="guitar">Guitar</label>
             <input type="radio" id="ukulele" name="instrument" value="ukulele" checked={instrument === "ukulele"} onChange={() => setInstrument("ukulele")} />
             <label htmlFor="ukulele">Ukulele</label>
-          </div>
+          </div> */}
         </div>
-        <div className="chord-diagram-bar" style={{ backgroundColor: "#fff2d2" }}>
+        {/* <div className="chord-diagram-bar" style={{ backgroundColor: "#fff2d2" }}>
           <ChordDiagram chord={currentChord} instrument={instrument} />
           <h3>{currentChord || "..."}</h3>
         </div>
         <div className="chord-diagram-bar" style={{ opacity: 0.7 }}>
           <ChordDiagram chord={nextChord} instrument={instrument} />
           <h3>{nextChord || "..."}</h3>
-        </div>
+        </div> */}
       </header>
       <div>
         <button onClick={() => handleZoomIn()}>Zoom In</button>

@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import ReactChord from '@tombatossals/react-chords/lib/Chord'
+import ReactChord from "@tombatossals/react-chords/lib/Chord";
 
 function App() {
   const [chords, setChords] = useState([]);
@@ -21,22 +21,22 @@ function App() {
     guitar: {
       strings: 6,
       fretsOnChord: 4,
-      name: 'Guitar',
+      name: "Guitar",
       keys: [],
       tunings: {
-        standard: ['E', 'A', 'D', 'G', 'B', 'E']
-      }
+        standard: ["E", "A", "D", "G", "B", "E"],
+      },
     },
     ukulele: {
       strings: 4,
       fretsOnChord: 4,
-      name: 'Ukulele',
+      name: "Ukulele",
       keys: [],
       tunings: {
-        standard: ['G', 'C', 'E', 'A']
-      }
-    }
-  }
+        standard: ["G", "C", "E", "A"],
+      },
+    },
+  };
 
   useEffect(() => {
     fetch("guitar.json")
@@ -57,22 +57,27 @@ function App() {
 
   function getChordData(instrument, key, suffix) {
     if (instrument == "guitar" && guitarData) {
-      return guitarData.chords[key]?.filter((chord) => chord.suffix == suffix)[0]?.positions[0] || []
+      return guitarData.chords[key]?.filter((chord) => chord.suffix == suffix)[0]?.positions[0] || [];
     }
     if (instrument == "ukulele" && ukuleleData) {
-      return ukuleleData.chords[key]?.filter((chord) => chord.suffix == suffix)[0]?.positions[0] || []
+      return ukuleleData.chords[key]?.filter((chord) => chord.suffix == suffix)[0]?.positions[0] || [];
     }
     return [];
   }
 
   const parseChord = (chord) => {
-
     if (!chord || chord.length == 0) return { key: "", suffix: "" };
 
     let key;
     let suffix;
     // first replace all the sharp notes with the flat notes
-    [["A#", "Bb"], ["C#", "Db"], ["D#", "Eb"], ["F#", "Gb"], ["G#", "Ab"]].forEach(([sharp, flat]) => {
+    [
+      ["A#", "Bb"],
+      ["C#", "Db"],
+      ["D#", "Eb"],
+      ["F#", "Gb"],
+      ["G#", "Ab"],
+    ].forEach(([sharp, flat]) => {
       chord = chord.replace(sharp, flat);
     });
 
@@ -110,7 +115,7 @@ function App() {
 
   const ChordDiagram = ({ chord, instrument }) => {
     let { key, suffix } = parseChord(chord);
-    if (!chord || chord.length == 0) return null
+    if (!chord || chord.length == 0) return null;
     let chordData = getChordData(instrument, key, suffix);
     if ((!chordData || chordData.length == 0) && suffix.includes("/")) {
       suffix = suffix.split("/")[0];
@@ -119,13 +124,7 @@ function App() {
     if (!chordData || chordData.length == 0) {
       return null;
     }
-    return (
-      <ReactChord
-        chord={chordData}
-        instrument={tunings[instrument]}
-        lite={true}
-      />
-    );
+    return <ReactChord chord={chordData} instrument={tunings[instrument]} lite={true} />;
   };
 
   useEffect(() => {
@@ -152,7 +151,6 @@ function App() {
           width: (chord.duration / maxDuration) * 300, // Normalize width
         }));
 
-
         setChords(finalChords);
         setFilename(data.filename);
       })
@@ -170,7 +168,7 @@ function App() {
           setAudioSrc(audioUrl);
         }
       } catch (error) {
-        console.error('Error fetching audio:', error);
+        console.error("Error fetching audio:", error);
       }
     };
     fetchAudio();
@@ -194,13 +192,11 @@ function App() {
             audioRef.current.pause();
             setIsPlaying(false); // Update state to reflect pause
             console.log(chords);
-
           } else {
             console.log("play");
             audioRef.current.play();
             setIsPlaying(true); // Update state to reflect play
             console.log(chords);
-
           }
         }
       }
@@ -226,7 +222,7 @@ function App() {
       prevChords.map((chord) => {
         return {
           ...chord,
-          width: chord.width * 2
+          width: chord.width * 2,
         };
       })
     );
@@ -242,8 +238,6 @@ function App() {
       })
     );
   };
-
-
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -265,8 +259,6 @@ function App() {
             }
           })
         );
-
-
       }
     }, 1200);
 
@@ -318,26 +310,30 @@ function App() {
   };
 
   const transposeChord = (chord, amount) => {
-    const scale = [
-      "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
-    ];
+    const scale = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
     const normalizeMap = {
-      Cb: "B", Db: "C#", Eb: "D#", Fb: "E", Gb: "F#", Ab: "G#", Bb: "A#",
-      "E#": "F", "B#": "C",
+      Cb: "B",
+      Db: "C#",
+      Eb: "D#",
+      Fb: "E",
+      Gb: "F#",
+      Ab: "G#",
+      Bb: "A#",
+      "E#": "F",
+      "B#": "C",
     };
 
     return chord.replace(/[CDEFGAB](b|#)?/g, (match) => {
-      let i =
-        (scale.indexOf(normalizeMap[match] || match) + amount) % scale.length;
+      let i = (scale.indexOf(normalizeMap[match] || match) + amount) % scale.length;
       return scale[i < 0 ? i + scale.length : i];
     });
   };
 
   const extractExtension = (filename) => {
     console.log(filename);
-    console.log(filename?.split('.').pop());
-    return filename?.split('.').pop();
-  }
+    console.log(filename?.split(".").pop());
+    return filename?.split(".").pop();
+  };
 
   return (
     <div>
@@ -352,25 +348,14 @@ function App() {
             <button onClick={() => transposeChords(1)}>Up (+)</button>
             <button onClick={() => transposeChords(-1)}>Down (-)</button>
             <span style={{ fontSize: "large", gap: "7px", color: "var(--c1)" }}>
-              CAPO <span id="capo-counter" style={{ color: "var(--c3)" }}>{capo}</span>
+              CAPO{" "}
+              <span id="capo-counter" style={{ color: "var(--c3)" }}>
+                {capo}
+              </span>
             </span>
-            <input
-              type="radio"
-              id="guitar"
-              name="instrument"
-              value="guitar"
-              checked={instrument === "guitar"}
-              onChange={() => setInstrument("guitar")}
-            />
+            <input type="radio" id="guitar" name="instrument" value="guitar" checked={instrument === "guitar"} onChange={() => setInstrument("guitar")} />
             <label htmlFor="guitar">Guitar</label>
-            <input
-              type="radio"
-              id="ukulele"
-              name="instrument"
-              value="ukulele"
-              checked={instrument === "ukulele"}
-              onChange={() => setInstrument("ukulele")}
-            />
+            <input type="radio" id="ukulele" name="instrument" value="ukulele" checked={instrument === "ukulele"} onChange={() => setInstrument("ukulele")} />
             <label htmlFor="ukulele">Ukulele</label>
           </div>
         </div>

@@ -28,6 +28,7 @@ def extract_chords_from_audio(audio_file):
     chordino = Chordino()
     c = chordino.preprocess(audio_file)
     chords = chordino.extract(audio_file)
+    print(chords)
     return chords
 
 def copy_file_to_tmp(source_path):
